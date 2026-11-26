@@ -1058,7 +1058,6 @@ namespace DayViewUIExtension
 
             switch (type)
 			{
-				case UIExtension.UpdateType.Delete:
 				case UIExtension.UpdateType.All:
 				{
 					// Rebuild
@@ -1078,6 +1077,21 @@ namespace DayViewUIExtension
 				case UIExtension.UpdateType.Edit:
 					// In-place update
 					break;
+
+				case UIExtension.UpdateType.Delete:
+				{
+					// Rebuild
+					m_TaskItems.Clear();
+					m_DateSortedTasks.SetNeedsRebuild();
+					m_MaxTaskID = 0;
+
+					SelectedAppointment = null;
+
+					if (!tasks.HasTask(m_SelectedTaskID))
+						m_SelectedTaskID = 0;
+				}
+				break;
+
 			}
 
 			// Update custom attribute definitions
@@ -1111,6 +1125,10 @@ namespace DayViewUIExtension
 
 			uint taskId = task.GetID();
 			m_MaxTaskID = Math.Max(m_MaxTaskID, taskId); // needed for extension occurrences
+
+			// Exclude references
+			if (task.IsReference())
+				return false;
 
 			// Get or create a new task and update it
 			bool newTask = (m_TaskItems.ContainsKey(taskId) == false);
