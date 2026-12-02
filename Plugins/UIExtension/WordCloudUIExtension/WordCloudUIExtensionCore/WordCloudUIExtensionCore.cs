@@ -1026,7 +1026,9 @@ namespace WordCloudUIExtension
 
 		private void OnHelp(object sender, EventArgs e)
 		{
-			// TODO
+			UIExtension.ParentNotify notify = new UIExtension.ParentNotify(m_HwndParent);
+
+			notify.NotifyDoHelp(m_TypeId);
 		}
 
 		private void OnWordSelectionChanged(object sender)

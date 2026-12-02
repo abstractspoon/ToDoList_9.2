@@ -21,7 +21,7 @@ namespace EvidenceBoardUIExtension
         // ----------------------------------------------------------------------------
 
         private IntPtr m_HwndParent = IntPtr.Zero;
-        private String m_UiName;
+        private String m_UiName, m_TypeId;
 
         private Translator m_Trans;
         private UIExtension.TaskIcon m_TaskIcons;
@@ -57,6 +57,7 @@ namespace EvidenceBoardUIExtension
         {
 			TaskItem.MetaDataKey = typeId;
 
+			m_TypeId = typeId;
 			m_UiName = uiName;
 			m_HwndParent = hwndParent;
             m_Trans = trans;
@@ -934,7 +935,9 @@ namespace EvidenceBoardUIExtension
 
 		private void OnHelp(object sender, EventArgs e)
 		{
-			// TODO
+			UIExtension.ParentNotify notify = new UIExtension.ParentNotify(m_HwndParent);
+
+			notify.NotifyDoHelp(m_TypeId);
 		}
 
 		private void OnSetBackgroundImage(object sender, EventArgs e)
