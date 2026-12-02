@@ -115,7 +115,7 @@ const DWORD IDD_TODOCTRL_DIALOG = (DWORD)(LPCTSTR)_T("IDD_TODOCTRL_DIALOG");
 /////////////////////////////////////////////////////////////////////////////
 
 const LPCTSTR ARCHIVE_ID		= _T(".done");
-const LPCTSTR DICTIONARY_URL	= _T("https://github.com/abstractspoon/ToDoList_Downloads/wiki/Dictionaries");
+const LPCTSTR DICTIONARY_URL	= _T("https://github.com/abstractspoon/ToDoList_Downloads/Dictionaries");
 
 //////////////////////////////////////////////////////////////////////////////
 

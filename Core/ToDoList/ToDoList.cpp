@@ -78,9 +78,9 @@ const LPCTSTR UNINSTALLREGKEY	= _T("Software\\Microsoft\\Windows\\CurrentVersion
 const LPCTSTR APPDATAINI		= _T("Abstractspoon\\ToDoList\\ToDoList.ini");
 const LPCTSTR PREFSKEY			= _T("Preferences");
 
-const LPCTSTR WIKI_URL			= _T("https://www.abstractspoon.com/wiki/doku.php?id="); 
+const LPCTSTR WIKI_URL			= _T("https://abstractspoon.github.io/ToDoList_Help/"); 
+const LPCTSTR LICENSE_URL		= _T("https://abstractspoon.github.io/ToDoList_Help/pages/free-open-source-software.html"); 
 const LPCTSTR FORUM_URL			= _T("https://www.abstractspoon.com/phpBB/"); 
-const LPCTSTR LICENSE_URL		= _T("https://www.abstractspoon.com/wiki/doku.php?id=free-open-source-software"); 
 const LPCTSTR DONATE_URL		= _T("https://www.paypal.com/donate/?hosted_button_id=Z3KT3PNZZGHX2"); 
 
 /////////////////////////////////////////////////////////////////////////////
@@ -861,7 +861,10 @@ void CToDoListApp::DoHelp(UINT nHelpID)
 		return;
 #endif
 
-	FileMisc::Run(*m_pMainWnd, (WIKI_URL + sHelpPage), NULL, SW_SHOWNORMAL);
+	if (sHelpPage.IsEmpty())
+		FileMisc::Run(*m_pMainWnd, WIKI_URL, NULL, SW_SHOWNORMAL);
+	else
+		FileMisc::Run(*m_pMainWnd, Misc::Format(_T("%spages/%s"), WIKI_URL, sHelpPage), NULL, SW_SHOWNORMAL);
 }
 
 BOOL CToDoListApp::InitPreferences(CEnCommandLineInfo& cmdInfo)

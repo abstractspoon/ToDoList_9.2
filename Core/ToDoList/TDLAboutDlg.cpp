@@ -86,7 +86,7 @@ CTDLAboutDlg::CTDLAboutDlg(const CString& sAppTitle, CWnd* pParent /*=NULL*/)
 {
 	//{{AFX_DATA_INIT(CTDLAboutDlg)
 	//}}AFX_DATA_INIT
-	m_sLicense.Format(CEnString(IDS_LICENSE), _T("\"http://www.abstractspoon.com/wiki/doku.php?id=free-open-source-software\""));
+	m_sLicense.Format(CEnString(IDS_LICENSE), _T("\"https://abstractspoon.github.io/ToDoList_Help/pages/free-open-source-software.html\""));
 	m_sAppFilePath = FileMisc::GetAppFilePath();
 	m_sPrefsFilePath = CPreferences::GetPath(TRUE);
 	
