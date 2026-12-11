@@ -184,6 +184,23 @@ namespace MDContentControl
 			return writer.ToString();
 		}
 
+		protected static string ConvertToText(string content)
+		{
+			if (content.Length == 0)
+				return string.Empty;
+
+			MarkdownPipeline pipeline = new MarkdownPipelineBuilder().UseAdvancedExtensions().Build();
+			MarkdownDocument document = Markdown.Parse(content, pipeline);
+
+			var writer = new StringWriter();
+			var renderer = new Markdig.Renderers.Normalize.NormalizeRenderer(writer);
+
+			pipeline.Setup(renderer);
+			renderer.Render(document);
+
+			return writer.ToString();
+		}
+
 		protected new ContextMenuStrip ContextMenu { get { return contextMenuStrip1; } }
 
 		public IntPtr SpellCheckHandle
@@ -214,7 +231,7 @@ namespace MDContentControl
 		{
 			get
 			{
-				return PreviewBrowser.Document.Body?.InnerText ?? String.Empty;
+				return ConvertToText(InputText);
 			}
 		}
 
