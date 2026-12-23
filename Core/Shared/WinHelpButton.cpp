@@ -5,6 +5,7 @@
 #include "winhelpbutton.h"
 #include "dlgunits.h"
 #include "misc.h"
+#include "EnString.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -15,7 +16,7 @@ static char THIS_FILE[] = __FILE__;
 /////////////////////////////////////////////////////////////////////////////
 
 HICON	CWinHelpButton::s_hDefIcon = NULL;
-CString CWinHelpButton::s_sDefTooltip = _T("Online Help");
+CString CWinHelpButton::s_sDefTooltip;
 
 /////////////////////////////////////////////////////////////////////////////
 // CWinHelpButton
@@ -30,6 +31,9 @@ CWinHelpButton::CWinHelpButton(UINT nHelpID, BOOL bAutoHandleClick)
 	
 	if (s_hDefIcon)
 		CIconButton::SetIcon(s_hDefIcon, FALSE);
+
+	if (s_sDefTooltip.IsEmpty())
+		s_sDefTooltip = CEnString(_T("Online Help"));
 }
 
 CWinHelpButton::~CWinHelpButton()
