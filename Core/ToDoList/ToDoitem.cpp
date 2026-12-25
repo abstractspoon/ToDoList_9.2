@@ -699,9 +699,23 @@ BOOL TDCTASKLINK::Parse(const CString& sLink, BOOL bURL, const CString& sFolder,
 {
 	sFile = sLink;
 
-	// strip off protocol
-	if (!Misc::RemovePrefix(TDL_PROTOCOL, sFile) && bURL)
-		return FALSE;
+	// Strip off protocol if present
+	//
+	// Note: Windows seems to have started rewriting external 
+	// task links with an extra leading foreward slash so we 
+	// must check for that first
+	static const LPCTSTR TDL_PROTOCOL_ALT = _T("tdl:///");
+
+	if (!Misc::RemovePrefix(TDL_PROTOCOL_ALT, sFile) && 
+		!Misc::RemovePrefix(TDL_PROTOCOL, sFile))
+	{
+		if (bURL)
+			return FALSE;
+	}
+	else
+	{
+		bURL = TRUE;
+	}
 
 	dwTaskID = 0;
 	CString sTaskID;
@@ -749,6 +763,18 @@ BOOL TDCTASKLINK::Parse(const CString& sLink, BOOL bURL, const CString& sFolder,
 	// Make full path
 	if (!sFile.IsEmpty() && !sFolder.IsEmpty())
 		FileMisc::MakeFullPath(sFile, sFolder);
+
+	// Chrome removes any colon that is not a port number 
+	// Eg. colon after drive letter, so we must restore it
+	// https://www.reddit.com/r/chrome/comments/1g6gn3x/issue_with_custom_protocol_url_since_chrome/
+	if (bURL && !sFile.IsEmpty())
+	{
+		int nColon = sFile.Find(':');
+		ASSERT((nColon == -1) || (nColon == 1));
+
+		if (nColon != 1)
+			sFile.Insert(1, ':');
+	}
 
 	return (dwTaskID || !sFile.IsEmpty());
 }
